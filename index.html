@@ -1,437 +1,478 @@
-<!doctype html>
-<html>
-  <head><meta name="data-remix-projectId" content="11097">
-<meta name="data-remix-projectTitle" content="Instruction Challenge">
-<meta name="data-remix-projectAuthor" content="khepworth">
-<meta name="data-remix-dateUpdated" content="2016-04-08T18:06:26.528Z">
-<meta name="data-remix-host" content="https://thimble.mozilla.org">
-<meta name="data-remix-readonly" content="null">
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ian Carpenter | How to Interview a Source</title>
 
-    <meta charset="utf-8">
+  <!-- Google Fonts: Vintage Editorial Serif + Newsroom Typewriter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
 
-    <!--
+  <style>
+    /* =========================================================================
+       COLOR PALETTE (Split-Complement + 25%, 50%, 75% Tints + Black & White)
+       Deep Cinema Teal: 100% #1F4E5F | 75% #577A87 | 50% #8FA7AF | 25% #C7D3D7
+       Warm Sepia Amber: 100% #8C5A2B | 75% #A98360 | 50% #C6AD95 | 25% #E2D6CA
+       ========================================================================= */
 
-Make your own step-by-step guide
-================================
+    * {
+      box-sizing: border-box;
+    }
 
-This template allows you to build a more advanced step-by-step guide.
-The example theme here is for you to change as much as you like to
-create appearance and content which are truly your own.
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: #E2D6CA; /* Warm Sepia Amber 25% tint */
+      color: #000000;
+      font-family: 'Source Serif 4', Georgia, serif;
+      font-size: 18px;
+      line-height: 1.68;
+      font-kerning: normal;
+      -webkit-font-smoothing: antialiased;
+    }
 
-READ THROUGH THE COMMENTS. This is a comment. Everything inside of
-this for HTML or '/*' for CSS, is not processed as code, but
-instead are just text comments about the code. For this project, the
-comments will give you instructions, hints and guides to completing
-the project, so skim down through the comments to get an understanding
-of what you are being asked to do.
+    /* Subtle 35mm film grain texture overlay (non-blocking, keeps text crisp) */
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 9999;
+      opacity: 0.055;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='grain'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23grain)'/%3E%3C/svg%3E");
+    }
 
-GET ORIENTED IN THE CODE. HTML is made up of tags that look like
-this <p> </p>. The tags tell you something about the information
-contained between them. Click on the tags in the code on this side
-of the editor to get a description of what each tag is for.
+    /* Section 1: Header */
+    .site-header {
+      background-color: #1F4E5F; /* Deep Cinema Teal 100% */
+      color: #FFFFFF;
+      border-bottom: 5px solid #8C5A2B; /* Warm Sepia Amber 100% */
+      padding: 28px 24px;
+    }
 
-IN THIS CHALLENGE, YOU WILL LEARN ABOUT:
+    .header-inner {
+      max-width: 820px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
 
-- HTML: Nested lists
-- HTML: Unordered list
-- HTML: Captions
-- CSS: Borders
-- CSS: Embedding images and videos
+    .site-title-group h1 {
+      margin: 0 0 6px 0;
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 2rem;
+      line-height: 1.18;
+      letter-spacing: 0.02em;
+      color: #FFFFFF;
+    }
 
--->
+    .site-subtitle {
+      margin: 0;
+      font-family: 'Courier Prime', 'Courier New', monospace;
+      font-size: 0.85rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #E2D6CA;
+    }
 
+    .monogram {
+      width: 74px;
+      height: 74px;
+      object-fit: contain;
+      flex-shrink: 0;
+    }
 
-    <title>Firstname Lastname's Instruction Tips</title>
-  <script src="https://thimble.mozilla.org/resources/remix/index.js" type="text/javascript"></script>
+    /* Section 2: Main Instruction Card */
+    .page-wrapper {
+      max-width: 820px;
+      margin: 36px auto;
+      padding: 0 20px;
+    }
+
+    .article-card {
+      background-color: #FFFFFF;
+      border: 1px solid #C6AD95; /* Warm Sepia Amber 50% */
+      padding: 44px 48px;
+      box-shadow: 0 8px 26px rgba(0, 0, 0, 0.08);
+    }
+
+    .kicker {
+      font-family: 'Courier Prime', 'Courier New', monospace;
+      font-size: 0.8rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #8C5A2B;
+      margin: 0 0 8px 0;
+    }
+
+    .article-title {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 2.25rem;
+      line-height: 1.18;
+      letter-spacing: -0.01em;
+      color: #1F4E5F;
+      margin: 0 0 18px 0;
+    }
+
+    .meta-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 28px;
+      padding: 12px 16px;
+      margin-bottom: 24px;
+      background-color: #C7D3D7; /* Deep Cinema Teal 25% */
+      border-left: 4px solid #1F4E5F;
+      font-family: 'Courier Prime', 'Courier New', monospace;
+      font-size: 0.88rem;
+      letter-spacing: 0.03em;
+      color: #000000;
+    }
+
+    .intro-text {
+      font-size: 1.08rem;
+      line-height: 1.72;
+      margin: 0 0 28px 0;
+    }
+
+    /* Things You'll Need Box */
+    .materials-box {
+      background-color: #E2D6CA; /* Warm Sepia Amber 25% */
+      border: 1px solid #C6AD95;
+      border-top: 4px solid #8C5A2B;
+      padding: 22px 26px;
+      margin-bottom: 36px;
+    }
+
+    .materials-box h2 {
+      margin: 0 0 12px 0;
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 1.35rem;
+      letter-spacing: 0.02em;
+      color: #1F4E5F;
+    }
+
+    .materials-list {
+      margin: 0;
+      padding-left: 22px;
+      list-style-type: square;
+    }
+
+    .materials-list li {
+      margin-bottom: 6px;
+      line-height: 1.55;
+    }
+
+    /* Ordered Steps List */
+    .steps-heading {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 1.55rem;
+      letter-spacing: 0.02em;
+      color: #1F4E5F;
+      border-bottom: 2px solid #8FA7AF; /* Deep Cinema Teal 50% */
+      padding-bottom: 8px;
+      margin: 0 0 28px 0;
+    }
+
+    .instruction-steps {
+      list-style: none;
+      counter-reset: step-counter;
+      padding: 0;
+      margin: 0;
+    }
+
+    .instruction-steps > li {
+      counter-increment: step-counter;
+      position: relative;
+      padding-left: 56px;
+      margin-bottom: 34px;
+      padding-bottom: 28px;
+      border-bottom: 1px dashed #C6AD95;
+    }
+
+    .instruction-steps > li:last-child {
+      border-bottom: none;
+      margin-bottom: 0;
+      padding-bottom: 0;
+    }
+
+    .instruction-steps > li::before {
+      content: "0" counter(step-counter);
+      position: absolute;
+      left: 0;
+      top: 2px;
+      width: 38px;
+      height: 38px;
+      background-color: #1F4E5F;
+      color: #FFFFFF;
+      font-family: 'Courier Prime', 'Courier New', monospace;
+      font-weight: 700;
+      font-size: 0.95rem;
+      letter-spacing: 0.05em;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 2px solid #8C5A2B;
+    }
+
+    .step-title {
+      margin: 0 0 8px 0;
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 1.25rem;
+      line-height: 1.3;
+      letter-spacing: 0.01em;
+      color: #8C5A2B;
+    }
+
+    .step-body {
+      margin: 0 0 16px 0;
+      line-height: 1.68;
+    }
+
+    /* Vintage Print Frame for Flickr Images */
+    .media-frame {
+      margin: 18px 0 6px 0;
+      padding: 10px;
+      background-color: #E2D6CA;
+      border: 1px solid #A98360; /* Warm Sepia Amber 75% */
+    }
+
+    .media-frame a {
+      display: block;
+    }
+
+    .media-frame img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border: 4px solid #FFFFFF;
+      filter: sepia(14%) contrast(1.03) saturate(0.92);
+    }
+
+    .media-caption {
+      margin: 8px 2px 0 2px;
+      font-family: 'Courier Prime', 'Courier New', monospace;
+      font-size: 0.78rem;
+      letter-spacing: 0.04em;
+      color: #1F4E5F;
+    }
+
+    /* Responsive 16:9 YouTube Embed */
+    .video-frame {
+      margin: 18px 0 6px 0;
+      padding: 10px;
+      background-color: #C7D3D7;
+      border: 1px solid #577A87; /* Deep Cinema Teal 75% */
+    }
+
+    .video-container {
+      position: relative;
+      width: 100%;
+      padding-bottom: 56.25%;
+      height: 0;
+      overflow: hidden;
+      background-color: #000000;
+    }
+
+    .video-container iframe {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    /* Section 3: Footer */
+    .site-footer {
+      background-color: #1F4E5F;
+      color: #E2D6CA;
+      border-top: 5px solid #8C5A2B;
+      padding: 28px 24px;
+      margin-top: 40px;
+      font-size: 0.9rem;
+      line-height: 1.7;
+    }
+
+    .footer-inner {
+      max-width: 820px;
+      margin: 0 auto;
+    }
+
+    .footer-inner p {
+      margin: 0 0 8px 0;
+    }
+
+    .site-footer a {
+      color: #FFFFFF;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .site-footer a:hover {
+      color: #C7D3D7;
+    }
+
+    @media (max-width: 640px) {
+      .article-card {
+        padding: 26px 20px;
+      }
+      .header-inner {
+        flex-direction: column-reverse;
+        align-items: flex-start;
+      }
+      .instruction-steps > li {
+        padding-left: 0;
+        padding-top: 48px;
+      }
+    }
+  </style>
 </head>
-  <body>
+<body>
 
-    <!--
-TASK 1
-=======================================================
-Replace the header contents: 
-- replace logo with an image of your own (100px x 100px and containing transparency). 
-- replace 'Firstname Lastname' with your name
-- replace 'Name of Site' with a new site name
--->
+  <!-- SECTION 1: HEADER (TASK 1) -->
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="site-title-group">
+        <h1>Ian Carpenter's Field Guide to Interviewing Sources</h1>
+        <p class="site-subtitle">An Instruction Challenge for JOUR 108</p>
+      </div>
 
-    <header>          
-      <img src="https://farm9.staticflickr.com/8697/16174797344_3c22e14ba4_o.png" width="100" align="right" height="100" alt="KH_monogram">            
-      <h1>Firstname Lastname's Name of Site</h1>
-      <h3>An Instruction Challenge for JOUR108</h3>
+      <!-- TASK 1 MONOGRAM:
+           Replace the src="..." below with your direct Imgur transparent .png URL
+           (for example: https://i.imgur.com/YourImageID.png).
+           The inline transparent SVG below acts as a clean placeholder until you swap it. -->
+      <img
+        class="monogram"
+        src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Crect x='6' y='6' width='108' height='108' fill='none' stroke='%23E2D6CA' stroke-width='3'/%3E%3Crect x='13' y='13' width='94' height='94' fill='none' stroke='%23A98360' stroke-width='1.5'/%3E%3Ctext x='60' y='74' text-anchor='middle' font-family='Georgia, serif' font-size='48' font-weight='700' letter-spacing='4' fill='%23FFFFFF'%3EIC%3C/text%3E%3C/svg%3E"
+        alt="IC_monogram"
+      >
+    </div>
+  </header>
 
-    </header>
+  <!-- SECTION 2: MAIN INSTRUCTIONS (TASKS 2, 3, 4) -->
+  <main class="page-wrapper">
+    <article class="article-card">
+      <p class="kicker">Reporting Essentials // Issue No. 06</p>
+      <h2 class="article-title">How to Interview a Source for an Article</h2>
 
-    <div class="wrapper">
+      <div class="meta-bar">
+        <span><strong>Prep &amp; Interview Time:</strong> 45 minutes</span>
+        <span><strong>Reliability Rating:</strong> 100%</span>
+      </div>
 
-      <article>            
-        <!--
-TASK 2
-=======================================================
-Add your introduction to your step-by-step-guide, including a title, time required to complete the activity, and a rating of how awesome the activity is. 
-** Be careful to keep all the HTML tags intact when you are changing the text.
--->         
-        <div class="introduction">
+      <p class="intro-text">
+        Strong reporting depends on strong conversations. Follow these seven steps to prepare thoughtfully, earn your source's trust, and capture accurate, compelling quotes for your next story.
+      </p>
 
-          <div class="information">
-            <h1>How to make an awesome ...</h1>
+      <!-- Things You'll Need -->
+      <section class="materials-box">
+        <h2>Things You'll Need</h2>
+        <ul class="materials-list">
+          <li>Reporter's notebook and two pens</li>
+          <li>Audio recorder or smartphone</li>
+          <li>Prepared list of open-ended questions</li>
+          <li>Quiet meeting space or reliable phone connection</li>
+        </ul>
+      </section>
 
-            <hr>
-            <p><b>Assembly time:</b> 30 minutes<br>
-              <b>Awesome rating:</b> 10% awesome</p>
-            <hr>
+      <!-- 7 Steps -->
+      <section>
+        <h2 class="steps-heading">Step-by-Step Instructions</h2>
+        <ol class="instruction-steps">
 
-            <p>Are you wondering how to make a cool rocket that can easily surpass a baking soda-vinegar rocket? It's really fun to make. Why don't you try to make it yourself? Follow the steps and you'll make a great rocket!</p>
-
-          </div>
-
-          <aside>
-
-            <!--
-TASK 3
-=======================================================
-Add your Things You'll Need. 
-** Be careful to keep all the HTML tags intact when you are changing the text.
--->         
-            <ul class="list-of-items">
-              <li><h2>Things You'll Need</h2></li>
-              <li>Bottle</li>
-              <li>Cardboard</li>
-              <li>Hand pump (bicycle)</li>
-              <li>Cork (vintage wines)</li>
-              <li>Duct Tape</li>
-              <li>Water</li>
-            </ul>
-          </aside>
-        </div>
-
-
-        <!--
-TASK 4
-=======================================================
-Add your steps. When you need a new step, copy and paste all of the code of an entire step, then edit the contents.
--->         
-        <ol class="step-by-step">
-
-          <!-- A new step -->
           <li>
-            <div class="content">
-              <h3>Invert the bottle and cut three flippers of cardboard.</h3>
-              <p>This is necessary to hold the rocket at launch time. Make your best design.</p> 
+            <h3 class="step-title">Do your homework</h3>
+            <p class="step-body">
+              Research your source's background, role, and recent public coverage before reaching out so you arrive informed and ask sharper questions.
+            </p>
+            <div class="media-frame">
+              <a data-flickr-embed="true" href="https://www.flickr.com/photos/guysie/8401944314/" title="Moleskine Notebook and Pen"><img src="https://live.staticflickr.com/8507/8401944314_580bc8aaf7_o.jpg" width="%" height="%" alt="Open notebook and pen prepared for interview research"></a>
+              <p class="media-caption">FIG. 01 // Organize background facts and beats before you meet.</p>
             </div>
           </li>
 
-          <!-- A new step -->
           <li>
-            <div class="content">
-              <h3>Tape them all to the bottle at an angle of about 120 degrees between them.</h3>
-              <p>Remember, the bottle must be upside down and the flippers must not be taped at the bottle's base.</p>
+            <h3 class="step-title">Contact and schedule early</h3>
+            <p class="step-body">
+              Introduce yourself and your publication, explain your story's focus clearly, and book a quiet time and place that respects your source's schedule.
+            </p>
+          </li>
 
-              <!--
-This block contains a photo and has a caption.
-We have used a <div> to group and position the flickr photo
-with a paragraph to create a photo with a caption.
--->
-              <a href="http://www.flickr.com/photos/hucker/132609525/" title="2006-04-22 Yaeum Middle School Rocket Day 19 by Stephen Hucker, on Flickr"><img alt="2006-04-22 Yaeum Middle School Rocket Day 19" height="%" width="%" src="http://farm1.staticflickr.com/52/132609525_8e6452161d.jpg" ></a>
-              <p class="caption">Maecenas sed diam eget risus varius blandit sit amet non magna.</p>
+          <li>
+            <h3 class="step-title">Draft open-ended questions</h3>
+            <p class="step-body">
+              Write concise "how" and "why" prompts instead of yes-or-no questions, treating your list as a flexible roadmap rather than a rigid script.
+            </p>
+            <div class="video-frame">
+              <div class="video-container">
+                <iframe width="560" height="315" src="https://www.youtube.com/embed/sQ3z0HYww_s" title="How to Conduct a Journalism Interview" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+              </div>
+              <p class="media-caption">REEL 01 // NBCU Academy: How to Conduct a Journalism Interview</p>
             </div>
           </li>
 
-          <!-- A new step -->
           <li>
-            <div class="content">
-              <h3>Make a hole through the cork so that the bicycle pump can easily fit into it.</h3>
-              <p>Fix the pump tube to it with plasticine.</p>
-
-
-              <iframe width="560" height="315" src="https://www.youtube.com/embed/tntOCGkgt98" frameborder="0" allowfullscreen></iframe>
-            </div>
-
+            <h3 class="step-title">Check your recording gear</h3>
+            <p class="step-body">
+              Arrive a few minutes early, test your audio levels, and ask permission before hitting record while still jotting down backup notes.
+            </p>
           </li>
 
-          <!-- A new step -->
           <li>
-            <div class="content">
-              <h3>Invert the bottle and cut three flippers of cardboard.</h3>
-              <p>This is necessary to hold the rocket at launch time. Make your best design.</p> 
+            <h3 class="step-title">Keep it conversational</h3>
+            <p class="step-body">
+              Open with straightforward background questions, maintain eye contact, listen actively, and build natural follow-ups directly off what your source says.
+            </p>
+            <div class="media-frame">
+              <a data-flickr-embed="true" href="https://www.flickr.com/photos/usfwsmtnprairie/7029888337/" title="Filming the Interview"><img src="https://live.staticflickr.com/6227/7029888337_556ff852c2_o.jpg" width="%" height="%" alt="Journalist interviewing a source on location"></a>
+              <p class="media-caption">FIG. 02 // Active listening turns a checklist into a real conversation.</p>
             </div>
           </li>
 
-          <!-- A new step -->
           <li>
-            <div class="content">
-              <h3>Invert the bottle and cut three flippers of cardboard.</h3>
-              <p>This is necessary to hold the rocket at launch time. Make your best design.</p> 
-            </div>
+            <h3 class="step-title">Steer gently and use silence</h3>
+            <p class="step-body">
+              Guide tangents politely back to your topic, and leave brief pauses after answers so your source has room to share richer reflections.
+            </p>
           </li>
 
-
+          <li>
+            <h3 class="step-title">Verify details and say thanks</h3>
+            <p class="step-body">
+              Confirm the exact spelling of your source's full name and title, ask how to reach them for fact-checking, and thank them for their time.
+            </p>
+            <div class="media-frame">
+              <a data-flickr-embed="true" href="https://www.flickr.com/photos/alexkerhead/2783514026/" title="Underwood 11 Typewriter"><img src="https://live.staticflickr.com/3082/2783514026_d435d0c4e1_o.jpg" width="%" height="%" alt="Vintage Underwood typewriter representing careful transcription and drafting"></a>
+              <p class="media-caption">FIG. 03 // Double-check names and transcribe key quotes right away.</p>
+            </div>
+          </li>
 
         </ol>
+      </section>
+    </article>
+  </main>
 
-      </article>
-
+  <!-- SECTION 3: FOOTER CREDITS (TASK 5) -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p>
+        Original instructions adapted from
+        <a href="https://www.wikihow.com/Interview-Someone-for-an-Article" target="_blank" rel="noopener">How to Interview Someone for an Article (wikiHow)</a>.
+      </p>
+      <p>
+        Images via Flickr by
+        <a href="https://www.flickr.com/photos/guysie/8401944314/" target="_blank" rel="noopener">Guy Sie</a>,
+        <a href="https://www.flickr.com/photos/usfwsmtnprairie/7029888337/" target="_blank" rel="noopener">USFWS Mountain-Prairie</a>, and
+        <a href="https://www.flickr.com/photos/alexkerhead/2783514026/" target="_blank" rel="noopener">alexkerhead</a>.
+        Video by
+        <a href="https://www.youtube.com/watch?v=sQ3z0HYww_s" target="_blank" rel="noopener">NBCU Academy on YouTube</a>.
+      </p>
     </div>
+  </footer>
 
-    <!--
-TASK 5
-=======================================================
-Change the text and links in the footer of this page to acknowledge the sources of your images and youtube videos. If you made all your images and videos, then say so here. 
-** NOTE: Broken links will be heavily penalized in grading.
--->         
-
-    <footer>
-      <p>The original how-to appeared in <a href="http://www.wikihow.com/Hide-Christmas/Birthday-Presents" title="How to Hide Christmas/Birthday Presents: 7 Steps - wikiHow">WikiHow</a>.</p>
-      <p>Images are by <a href="http://www.flickr.com/photos/puuikibeach/4655440844/" title="Aquapod™ Water Rocket Launcher in Action by puuikibeach, on Flickr">puuikibeach from Flickr</a></p>
-    </footer>
-
-    <!--
-TASK 6
-=======================================================
-Customise the visual style and appearance of your guide.
-- The CSS below controls all the colors fonts and positioning on this HTML page.
-- Be aware, you can break your page quite easily with this part of CSS.
--->         
-
-    <style media="screen" type="text/css">
-
-      /* STRUCTURAL ELEMENTS */
-
-      html {
-        position: relative;
-        min-height: 100%;
-        min-width: 100%;
-        width: 100%;
-        margin: 0px;
-        padding: 0px;
-        overflow-x: hidden; 
-      }
-      
-      body {
-        margin:0 0 130px;
-        width:100%;
-        font-weight:normal;
-        font-family:Arial, sans-serif;         /* CHANGE THE FONT HERE */
-        color:#555;         /* CHANGE THE FONT COLOR HERE */
-      }  
-
-      /* PAGE LAYOUT */
-
-      header, footer {
-        padding:5%;
-        border:0 10%;
-        background-color:#A1D0EB;          /* CHANGE THE HEADER AND FOOTER COLOR HERE */
-        width:100%;
-        margin:0px;        
-      }
-
-      footer {
-        width: 100%;
-        bottom: 0;
-        left: 0;
-        position: float;
-        height:70px;
-      }
-
-      header img {
-        padding-right: 10%;
-        position: relative;
-      }
-
-      .wrapper {
-        width:80%;
-        max-width:650px;
-        margin:0 auto;
-        padding:30px;
-      }
-      
-      
-      /* BASIC STYLES FOR THE PAGE */
-      
-      a {
-        color:#1593A1;         /* CHANGE THE LINK COLOR HERE */
-        font-weight:bold;
-      }
-
-      /* Heading styles */
-      h1 {
-        margin:0;
-        width:100%;
-        font-weight:bold;
-        font-family:Arial, sans-serif;          /* CHANGE THE HEADER FONT HERE */
-      }
-
-      h2, h3, h4 {
-        margin:0 0 0.5em;
-        padding-top: 10px;
-        font-weight:normal;
-      }
-
-      /* Paragraph Text styles */
-      p {
-        margin:16px 0;
-        line-height:1.4;
-        font-weight:normal;
-      }
-
-      /* Styles for unordered lists <ul> */
-      ul {
-        font-family:"Courier New", Courier, monospace;
-        box-shadow:0px 2px 10px #ddd;
-        background-color: #D3E3E8;          /* CHANGE THE THINGS BACKGROUND COLOR HERE */
-        border: 1px solid #555;           /* CHANGE THE THINGS BORDER HERE */
-        padding:0;
-        margin:2em 0 0;
-        position:relative;
-        z-index:200;
-
-      }
-
-      /* Styles for unordered list items <li> */
-      ul li {
-        list-style-type: none;
-        border-top: 1px dotted #555; 
-        font-size:14px;
-        color:#000;
-        height: auto;
-        padding: 7px 10px 5px 25px;
-        list-style-type: square;
-        list-style-position: inside;
-        color:#333;
-      }
-
-      .content {
-        background: #fff;          /* CHANGE THE INSTRUCTION BACKGROUND COLOR HERE */
-      }
-
-      .step-by-step li:before {
-        background: #D3E3E8;          /* CHANGE THE INSTRUCTION NUMBER BACKGROUND COLOR HERE */
-        border-top-left-radius: 50px;          /* CHANGE THE INSTRUCTION SHAPE HERE */
-        border-bottom-left-radius: 50px;
-      }
-
-
-      /* Object styles */
-      .step-by-step img,
-      .step-by-step iframe {
-        width:100%;
-        margin-bottom:10px;
-      }
-
-      img.logo {
-        width:auto;
-        height:100%;
-      }
-
-
-      /* ADVANCED STYLES*/
-
-      /* Styles for the guide introduction wrapper */
-      .introduction {
-        padding:0px;
-        position:relative;
-        margin-bottom:40px;
-        overflow:hidden;
-        background:#fff;
-      }
-
-      hr {
-        border: 0; 
-        height: 0; 
-        border-top: 1px solid #D3E3E8; 
-      }
-
-
-      ul li:first-child {
-        list-style-type: none;
-        border-top: none;
-      }
-
-
-      /* Hover state styles for list items inside unordered list <li> */
-      ul li:hover {
-        background-color: #eedc9c;
-      }
-
-
-      /* Step by step instructions */
-      .step-by-step {  
-        padding:0;
-        position: relative;
-        z-index:0;
-        margin-left:40px;
-      }
-      .step-by-step li {
-        position: relative;
-        text-align: left;
-        list-style-type: decimal;
-        margin-bottom:20px;
-      }
-      .step-by-step li ol {
-        margin-top:20px;
-      }
-      .step-by-step li li {
-        list-style-type: lower-alpha;
-      }
-      .step-by-step .media-content {
-        position:relative;
-      }
-      .step-by-step .media-content img {
-        display:block;
-        margin:0;
-        width:100%;
-        height:auto;
-      }
-      .step-by-step .media-content .caption {
-        position:absolute;
-        padding:0.5em 1em;
-      }
-      .step-by-step .media-content iframe {
-        display:block;
-        margin:0;
-      }
-
-      /* Content for each step */
-      .content {
-        padding: 20px;
-        margin-bottom:10px;
-        border-radius: 0px 5px 5px 5px;
-        box-shadow: 0px 0px 7px 0px rgba(0,0,0,.25);           
-      }       
-
-      /* Advanced CSS for item number styling */
-      .step-by-step li:before {
-        content: "";
-        width: 40px;
-        height:80px;
-        position: absolute;
-        top:0;
-        left:-40px;
-        z-index:-1;
-        background: #D3E3E8; 
-        border-top-left-radius: 50px;
-        border-bottom-left-radius: 50px;
-      }
-
-      /* Styles for sub-list item numbering */
-      .step-by-step li li:before {
-        background: #333; 
-      }
-
-
-      /* Footer credits */
-      footer {
-        margin-top:50px;
-      }
-      footer p {
-        font-size:12px;
-        color:#000;
-      }
-
-      a img {
-        border:none;
-      }
-    </style>
-
-  </body>
+</body>
 </html>
